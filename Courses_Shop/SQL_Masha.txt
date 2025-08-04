@@ -1,0 +1,261 @@
+CREATE DATABASE CoursesShopDB;
+GO
+
+USE CoursesShopDB;
+GO
+
+-- Таблица ролей пользователей
+CREATE TABLE Roles (
+    RoleId INT PRIMARY KEY IDENTITY(1,1),
+    RoleName NVARCHAR(50) NOT NULL
+);
+GO
+
+-- Таблица пользователей
+CREATE TABLE Users (
+    UserId INT PRIMARY KEY IDENTITY(1,1),
+    Username NVARCHAR(50) NOT NULL UNIQUE,
+    Password NVARCHAR(100) NOT NULL,
+    FirstName NVARCHAR(50) NOT NULL,
+    LastName NVARCHAR(50) NOT NULL,
+    MiddleName NVARCHAR(50),
+    Email NVARCHAR(100) NOT NULL UNIQUE,
+    Phone NVARCHAR(20),
+    RoleId INT FOREIGN KEY REFERENCES Roles(RoleId),
+    RegistrationDate DATETIME DEFAULT GETDATE()
+);
+GO
+
+-- Таблица категорий курсов
+CREATE TABLE CourseCategories (
+    CategoryId INT PRIMARY KEY IDENTITY(1,1),
+    CategoryName NVARCHAR(100) NOT NULL,
+    Description NVARCHAR(500)
+);
+GO
+
+-- Таблица курсов
+CREATE TABLE Courses (
+    CourseId INT PRIMARY KEY IDENTITY(1,1),
+    CourseName NVARCHAR(100) NOT NULL,
+    Description NVARCHAR(MAX),
+    DurationMonths INT NOT NULL,
+    Price DECIMAL(10, 2) NOT NULL,
+    MonthlyPrice DECIMAL(10, 2),
+    CategoryId INT FOREIGN KEY REFERENCES CourseCategories(CategoryId),
+    IsActive BIT DEFAULT 1,
+    ImagePath NVARCHAR(255)
+);
+GO
+
+-- Таблица преподавателей
+CREATE TABLE Teachers (
+    TeacherId INT PRIMARY KEY IDENTITY(1,1),
+    FirstName NVARCHAR(50) NOT NULL,
+    LastName NVARCHAR(50) NOT NULL,
+    MiddleName NVARCHAR(50),
+    Specialization NVARCHAR(100),
+    ExperienceYears INT,
+    Bio NVARCHAR(MAX),
+    Email NVARCHAR(100),
+    Phone NVARCHAR(20)
+);
+GO
+
+-- Таблица связи курсов и преподавателей
+CREATE TABLE CourseTeachers (
+    CourseId INT FOREIGN KEY REFERENCES Courses(CourseId),
+    TeacherId INT FOREIGN KEY REFERENCES Teachers(TeacherId),
+    PRIMARY KEY (CourseId, TeacherId)
+);
+GO
+
+-- Таблица клиентов
+CREATE TABLE Clients (
+    ClientId INT PRIMARY KEY IDENTITY(1,1),
+    FirstName NVARCHAR(50) NOT NULL,
+    LastName NVARCHAR(50) NOT NULL,
+    MiddleName NVARCHAR(50),
+    Email NVARCHAR(100) NOT NULL UNIQUE,
+    Phone NVARCHAR(20) NOT NULL,
+    RegistrationDate DATETIME DEFAULT GETDATE()
+);
+GO
+
+-- Таблица записей на курсы
+CREATE TABLE Enrollments (
+    EnrollmentId INT PRIMARY KEY IDENTITY(1,1),
+    ClientId INT FOREIGN KEY REFERENCES Clients(ClientId),
+    CourseId INT FOREIGN KEY REFERENCES Courses(CourseId),
+    EnrollmentDate DATETIME DEFAULT GETDATE(),
+    PaymentType NVARCHAR(20) CHECK (PaymentType IN ('Full', 'Monthly')),
+    Status NVARCHAR(20) DEFAULT 'Active' CHECK (Status IN ('Active', 'Completed', 'Cancelled'))
+);
+GO
+
+-- Таблица платежей
+CREATE TABLE Payments (
+    PaymentId INT PRIMARY KEY IDENTITY(1,1),
+    EnrollmentId INT FOREIGN KEY REFERENCES Enrollments(EnrollmentId),
+    Amount DECIMAL(10, 2) NOT NULL,
+    PaymentDate DATETIME DEFAULT GETDATE(),
+    PaymentMethod NVARCHAR(50) CHECK (PaymentMethod IN ('Cash', 'Card', 'BankTransfer'))
+);
+GO
+
+-- Вставляем начальные данные
+INSERT INTO Roles (RoleName) VALUES 
+('Admin'), ('Teacher'), ('Student'), ('Manager');
+GO
+
+-- 15 пользователей
+INSERT INTO Users (Username, Password, FirstName, LastName, Email, Phone, RoleId) VALUES
+('admin', 'hashed_password1', 'Андрей', 'Иванов', 'admin@example.com', '+79161234567', 1),
+('teacher1', 'hashed_password2', 'Мария', 'Петрова', 'teacher1@example.com', '+79162234567', 2),
+('teacher2', 'hashed_password3', 'Иван', 'Сидоров', 'teacher2@example.com', '+79163234567', 2),
+('teacher3', 'hashed_password4', 'Елена', 'Кузнецова', 'teacher3@example.com', '+79164234567', 2),
+('teacher4', 'hashed_password5', 'Алексей', 'Смирнов', 'teacher4@example.com', '+79165234567', 2),
+('student1', 'hashed_password6', 'Дмитрий', 'Попов', 'student1@example.com', '+79166234567', 3),
+('student2', 'hashed_password7', 'Ольга', 'Васильева', 'student2@example.com', '+79167234567', 3),
+('student3', 'hashed_password8', 'Сергей', 'Новиков', 'student3@example.com', '+79168234567', 3),
+('student4', 'hashed_password9', 'Анна', 'Морозова', 'student4@example.com', '+79169234567', 3),
+('student5', 'hashed_password10', 'Павел', 'Волков', 'student5@example.com', '+79160234567', 3),
+('manager1', 'hashed_password11', 'Наталья', 'Семенова', 'manager1@example.com', '+79150234567', 4),
+('manager2', 'hashed_password12', 'Артем', 'Лебедев', 'manager2@example.com', '+79140234567', 4),
+('manager3', 'hashed_password13', 'Юлия', 'Козлова', 'manager3@example.com', '+79130234567', 4),
+('manager4', 'hashed_password14', 'Михаил', 'Соколов', 'manager4@example.com', '+79120234567', 4),
+('manager5', 'hashed_password15', 'Екатерина', 'Зайцева', 'manager5@example.com', '+79110234567', 4);
+GO
+
+-- 15 категорий курсов
+INSERT INTO CourseCategories (CategoryName, Description) VALUES
+('Программирование', 'Курсы по различным языкам программирования'),
+('Веб-разработка', 'Создание веб-сайтов и приложений'),
+('Мобильная разработка', 'Разработка приложений для iOS и Android'),
+('Анализ данных', 'Работа с большими данными и аналитика'),
+('Кибербезопасность', 'Защита информации и сетей'),
+('Искусственный интеллект', 'Машинное обучение и нейронные сети'),
+('Базы данных', 'Проектирование и администрирование БД'),
+('DevOps', 'Автоматизация процессов разработки'),
+('Тестирование', 'QA и автоматизированное тестирование'),
+('Графика и дизайн', 'Компьютерная графика и UI/UX дизайн'),
+('Blockchain', 'Разработка блокчейн-решений'),
+('Cloud Computing', 'Работа с облачными технологиями'),
+('Game Development', 'Разработка компьютерных игр'),
+('Embedded Systems', 'Программирование микроконтроллеров'),
+('Soft Skills', 'Развитие профессиональных навыков');
+GO
+
+-- 15 курсов
+INSERT INTO Courses (CourseName, Description, DurationMonths, Price, MonthlyPrice, CategoryId) VALUES
+('C# для начинающих', 'Основы программирования на C#', 4, 23600.00, 5900.00, 1),
+('Python Pro', 'Профессиональное программирование на Python', 6, 47400.00, 7900.00, 1),
+('Fullstack разработка', 'Полный курс по веб-разработке', 5, 55000.00, 11000.00, 2),
+('Android разработка', 'Создание мобильных приложений для Android', 4, 42000.00, 10500.00, 3),
+('Data Science', 'Анализ данных и машинное обучение', 6, 60000.00, 10000.00, 4),
+('Кибербезопасность', 'Основы защиты информации', 3, 35000.00, 11666.67, 5),
+('Нейронные сети', 'Глубокое обучение и AI', 5, 52000.00, 10400.00, 6),
+('SQL и NoSQL', 'Работа с реляционными и нереляционными БД', 3, 32000.00, 10666.67, 7),
+('Docker и Kubernetes', 'Контейнеризация и оркестрация', 2, 28000.00, 14000.00, 8),
+('Автоматизированное тестирование', 'QA Automation на Java', 4, 38000.00, 9500.00, 9),
+('UI/UX дизайн', 'Проектирование пользовательских интерфейсов', 3, 34000.00, 11333.33, 10),
+('Solidity разработка', 'Создание смарт-контрактов', 4, 45000.00, 11250.00, 11),
+('AWS Cloud', 'Облачные сервисы Amazon', 3, 39000.00, 13000.00, 12),
+('Unity Game Dev', 'Разработка игр на Unity', 5, 48000.00, 9600.00, 13),
+('Arduino программирование', 'Разработка для микроконтроллеров', 2, 25000.00, 12500.00, 14);
+GO
+
+-- 15 преподавателей
+INSERT INTO Teachers (FirstName, LastName, Specialization, ExperienceYears, Email, Phone) VALUES
+('Алексей', 'Смирнов', 'C#, .NET', 8, 'asmirnov@example.com', '+79171234567'),
+('Елена', 'Васильева', 'Python, Data Science', 6, 'evasileva@example.com', '+79172234567'),
+('Дмитрий', 'Попов', 'JavaScript, React', 7, 'dpopov@example.com', '+79173234567'),
+('Ольга', 'Кузнецова', 'Java, Android', 5, 'okuznetsova@example.com', '+79174234567'),
+('Игорь', 'Новиков', 'SQL, Database Design', 9, 'inovichov@example.com', '+79175234567'),
+('Наталья', 'Морозова', 'Machine Learning', 6, 'nmorozova@example.com', '+79176234567'),
+('Сергей', 'Волков', 'Cybersecurity', 10, 'svolkov@example.com', '+79177234567'),
+('Анна', 'Лебедева', 'DevOps, CI/CD', 5, 'alebedva@example.com', '+79178234567'),
+('Павел', 'Семенов', 'QA Automation', 4, 'psemenov@example.com', '+79179234567'),
+('Юлия', 'Зайцева', 'UI/UX Design', 7, 'yzaiceva@example.com', '+79170234567'),
+('Михаил', 'Козлов', 'Blockchain', 5, 'mkozlov@example.com', '+79171234568'),
+('Екатерина', 'Соколова', 'Cloud Technologies', 6, 'esokolova@example.com', '+79172234568'),
+('Артем', 'Иванов', 'Game Development', 8, 'aivanov@example.com', '+79173234568'),
+('Виктория', 'Петрова', 'Embedded Systems', 4, 'vpetrova@example.com', '+79174234568'),
+('Александр', 'Федоров', 'Soft Skills', 12, 'afedorov@example.com', '+79175234568');
+GO
+
+-- Связи курсов и преподавателей (по 2 преподавателя на курс)
+INSERT INTO CourseTeachers (CourseId, TeacherId) VALUES
+(1, 1), (1, 2),
+(2, 2), (2, 6),
+(3, 3), (3, 10),
+(4, 4), (4, 9),
+(5, 6), (5, 5),
+(6, 7), (6, 1),
+(7, 6), (7, 11),
+(8, 5), (8, 8),
+(9, 8), (9, 3),
+(10, 9), (10, 4),
+(11, 10), (11, 7),
+(12, 11), (12, 12),
+(13, 12), (13, 13),
+(14, 13), (14, 14),
+(15, 14), (15, 15);
+GO
+
+-- 15 клиентов
+INSERT INTO Clients (FirstName, LastName, Email, Phone) VALUES
+('Иван', 'Иванов', 'ivanov@example.com', '+79181234567'),
+('Петр', 'Петров', 'petrov@example.com', '+79182234567'),
+('Сергей', 'Сидоров', 'sidorov@example.com', '+79183234567'),
+('Ольга', 'Смирнова', 'smirnova@example.com', '+79184234567'),
+('Анна', 'Кузнецова', 'kuznetsova@example.com', '+79185234567'),
+('Дмитрий', 'Васильев', 'vasilev@example.com', '+79186234567'),
+('Елена', 'Новикова', 'novikova@example.com', '+79187234567'),
+('Михаил', 'Морозов', 'morozov@example.com', '+79188234567'),
+('Наталья', 'Волкова', 'volkova@example.com', '+79189234567'),
+('Алексей', 'Лебедев', 'lebedev@example.com', '+79180234567'),
+('Юлия', 'Семенова', 'semenova@example.com', '+79181234568'),
+('Артем', 'Зайцев', 'zaicev@example.com', '+79182234568'),
+('Виктория', 'Попова', 'popova@example.com', '+79183234568'),
+('Александр', 'Федоров', 'fedorov@example.com', '+79184234568'),
+('Екатерина', 'Козлова', 'kozlova@example.com', '+79185234568');
+GO
+
+-- 15 записей на курсы (по 1 на клиента)
+INSERT INTO Enrollments (ClientId, CourseId, PaymentType) VALUES
+(1, 1, 'Full'),
+(2, 2, 'Monthly'),
+(3, 3, 'Full'),
+(4, 4, 'Monthly'),
+(5, 5, 'Full'),
+(6, 6, 'Monthly'),
+(7, 7, 'Full'),
+(8, 8, 'Monthly'),
+(9, 9, 'Full'),
+(10, 10, 'Monthly'),
+(11, 11, 'Full'),
+(12, 12, 'Monthly'),
+(13, 13, 'Full'),
+(14, 14, 'Monthly'),
+(15, 15, 'Full');
+GO
+
+-- 15 платежей (по 1 на запись)
+INSERT INTO Payments (EnrollmentId, Amount, PaymentMethod) VALUES
+(1, 23600.00, 'Card'),
+(2, 7900.00, 'BankTransfer'),
+(3, 55000.00, 'Cash'),
+(4, 10500.00, 'Card'),
+(5, 60000.00, 'BankTransfer'),
+(6, 11666.67, 'Card'),
+(7, 52000.00, 'BankTransfer'),
+(8, 10666.67, 'Cash'),
+(9, 28000.00, 'Card'),
+(10, 9500.00, 'BankTransfer'),
+(11, 34000.00, 'Card'),
+(12, 11250.00, 'BankTransfer'),
+(13, 39000.00, 'Card'),
+(14, 9600.00, 'BankTransfer'),
+(15, 25000.00, 'Cash');
+GO

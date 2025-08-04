@@ -1,0 +1,85 @@
+﻿<Page x:Class="Courses_Shop.Pages.CatalogPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Courses_Shop.Pages"
+      mc:Ignorable="d" 
+      Height="740" Width="1280"
+      Title="Каталог курсов"
+      Background="#FFF5F5F5">
+
+    <Grid Margin="20">
+        <!-- Заголовок -->
+        <TextBlock HorizontalAlignment="Center" Margin="0,20,0,30" 
+                   Text="КАТАЛОГ КУРСОВ" VerticalAlignment="Top" 
+                   FontSize="36" FontWeight="Bold" FontFamily="Arial"/>
+
+        <!-- Контейнер для курсов -->
+        <ItemsControl HorizontalAlignment="Center" VerticalAlignment="Top"
+                     Margin="0,80,0,30" Width="1200">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Columns="3" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+
+            <!-- C# курс -->
+            <Border Width="360" Height="440" Margin="15" BorderBrush="#FFDDDDDD" BorderThickness="1" 
+                   CornerRadius="10" Background="White" Padding="20">
+                <StackPanel VerticalAlignment="Center">
+                    <Image Source="/Images/csharp_logo.png" Height="120" Width="120" 
+                           HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                    <TextBlock Text="C# ПРОГРАММИРОВАНИЕ" FontSize="20" FontWeight="Bold" 
+                               HorizontalAlignment="Center" Margin="0,0,0,15" TextAlignment="Center"/>
+                    <TextBlock TextWrapping="Wrap" FontSize="15" TextAlignment="Center" LineHeight="22"
+                              Text="Освойте основы C# за 4 недели. Научитесь писать чистый код, работать с классами и объектами."/>
+                    <Button Content="Подробнее" Margin="0,30,0,0" Height="45" Padding="15,0"
+                            Background="#FF3CB371" Foreground="White" FontSize="16" FontWeight="SemiBold"
+                            HorizontalAlignment="Center" MinWidth="150"
+                            Click="CSharpButton_Click"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Web курс -->
+            <Border Width="360" Height="440" Margin="15" BorderBrush="#FFDDDDDD" BorderThickness="1" 
+                   CornerRadius="10" Background="White" Padding="20">
+                <StackPanel VerticalAlignment="Center">
+                    <Image Source="/Images/web_logo.png" Height="120" Width="120" 
+                           HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                    <TextBlock Text="WEB-РАЗРАБОТКА" FontSize="20" FontWeight="Bold" 
+                               HorizontalAlignment="Center" Margin="0,0,0,15" TextAlignment="Center"/>
+                    <TextBlock TextWrapping="Wrap" FontSize="15" TextAlignment="Center" LineHeight="22"
+                              Text="Полный курс по созданию современных веб-приложений с использованием HTML5, CSS3 и JavaScript."/>
+                    <Button Content="Подробнее" Margin="0,30,0,0" Height="45" Padding="15,0"
+                            Background="#FF3CB371" Foreground="White" FontSize="16" FontWeight="SemiBold"
+                            HorizontalAlignment="Center" MinWidth="150"
+                            Click="WebButton_Click"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Python курс -->
+            <Border Width="360" Height="440" Margin="15" BorderBrush="#FFDDDDDD" BorderThickness="1" 
+                   CornerRadius="10" Background="White" Padding="20">
+                <StackPanel VerticalAlignment="Center">
+                    <Image Source="/Images/python_logo.png" Height="120" Width="120" 
+                           HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                    <TextBlock Text="PYTHON ДЛЯ ПРОФИ" FontSize="20" FontWeight="Bold" 
+                               HorizontalAlignment="Center" Margin="0,0,0,15" TextAlignment="Center"/>
+                    <TextBlock TextWrapping="Wrap" FontSize="15" TextAlignment="Center" LineHeight="22"
+                              Text="От основ до продвинутых тем: асинхронное программирование, работа с данными и машинное обучение."/>
+                    <Button Content="Подробнее" Margin="0,30,0,0" Height="45" Padding="15,0"
+                            Background="#FF3CB371" Foreground="White" FontSize="16" FontWeight="SemiBold"
+                            HorizontalAlignment="Center" MinWidth="150"
+                            Click="PythonButton_Click"/>
+                </StackPanel>
+            </Border>
+        </ItemsControl>
+
+        <!-- Кнопка назад -->
+        <Button Content="‹ Назад" Width="140" Height="45" 
+                HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,30,30"
+                FontSize="16" FontWeight="Bold" Background="#FF4682B4" Foreground="White"
+                Click="BackButton_Click"/>
+    </Grid>
+</Page>

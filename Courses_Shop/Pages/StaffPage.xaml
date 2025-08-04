@@ -1,0 +1,134 @@
+﻿<Page x:Class="Courses_Shop.Pages.StaffPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      mc:Ignorable="d"
+      Title="Преподаватели"
+      
+      Background="#FFF5F5F5">
+
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="20"/>
+            <ColumnDefinition Width="400"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Левая часть с прокруткой -->
+        <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- Заголовок и поиск -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                    <TextBlock Text="ПРЕПОДАВАТЕЛИ"
+                             FontSize="28"
+                             FontWeight="Bold"
+                             Foreground="#FF2C3E50"/>
+
+                    <Button Content="← На главную"
+                            Style="{StaticResource MaterialDesignFlatButton}"
+                            Foreground="#FF2980B9"
+                            FontWeight="Bold"
+                            Click="HomeButton_Click"/>
+                </StackPanel>
+
+                <TextBox x:Name="SearchBox"
+                       materialDesign:HintAssist.Hint="Поиск преподавателей..."
+                       Width="300"
+                       Margin="0,0,0,20"
+                       TextChanged="SearchBox_TextChanged"/>
+
+                <!-- Таблица преподавателей -->
+                <DataGrid x:Name="TeachersDataGrid"
+                        AutoGenerateColumns="False"
+                        CanUserAddRows="False"
+                        IsReadOnly="True"
+                        SelectionMode="Single"
+                        SelectionChanged="TeachersDataGrid_SelectionChanged"
+                        Margin="0,0,0,20">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="*"/>
+                        <DataGridTextColumn Header="Специализация" Binding="{Binding Specialization}" Width="*"/>
+                        <DataGridTextColumn Header="Опыт" Binding="{Binding ExperienceYears}" Width="0.5*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <!-- Кнопки управления -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                    <Button x:Name="AddButton"
+                          Content="Добавить"
+                          Width="120"
+                          Margin="0,0,10,0"
+                          Click="AddButton_Click"/>
+                    <Button x:Name="EditButton"
+                          Content="Редактировать"
+                          Width="130"
+                          Margin="0,0,10,0"
+                          Click="EditButton_Click"/>
+                    <Button x:Name="DeleteButton"
+                          Content="Удалить"
+                          Width="120"
+                          Click="DeleteButton_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Разделитель -->
+        <Rectangle Grid.Column="1" Fill="#FFBDC3C7" HorizontalAlignment="Center" Width="1"/>
+
+        <!-- Правая часть с детальной информацией и прокруткой -->
+        <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+            <Border Background="White" CornerRadius="5" Padding="15"
+                    BorderBrush="#FFBDC3C7" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Информация о преподавателе"
+                             FontSize="18"
+                             FontWeight="Bold"
+                             Margin="0,0,0,15"/>
+
+                    <TextBlock Text="Фамилия:" FontWeight="Bold"/>
+                    <TextBox x:Name="LastNameBox" Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Имя:" FontWeight="Bold"/>
+                    <TextBox x:Name="FirstNameBox" Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Отчество:" FontWeight="Bold"/>
+                    <TextBox x:Name="MiddleNameBox" Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Специализация:" FontWeight="Bold"/>
+                    <TextBox x:Name="SpecializationBox" Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Опыт (лет):" FontWeight="Bold"/>
+                    <TextBox x:Name="ExperienceBox" Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Email:" FontWeight="Bold"/>
+                    <TextBox x:Name="EmailBox" Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Телефон:" FontWeight="Bold"/>
+                    <TextBox x:Name="PhoneBox" Margin="0,0,0,15"/>
+
+                    <TextBlock Text="Биография:" FontWeight="Bold"/>
+                    <TextBox x:Name="BioBox" 
+                            AcceptsReturn="True" 
+                            TextWrapping="Wrap" 
+                            MinHeight="80"
+                            VerticalScrollBarVisibility="Auto"
+                            Margin="0,0,0,20"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button x:Name="SaveButton"
+                              Content="Сохранить"
+                              Width="120"
+                              Margin="0,0,10,0"
+                              Click="SaveButton_Click"/>
+                        <Button x:Name="CancelButton"
+                              Content="Отмена"
+                              Width="120"
+                              Click="CancelButton_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+    </Grid>
+</Page>

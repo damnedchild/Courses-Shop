@@ -1,0 +1,131 @@
+﻿<Page x:Class="Courses_Shop.Pages.AboutPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      Title="О платформе"
+      Background="{DynamicResource MaterialDesignPaper}">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Шапка -->
+        <Border Grid.Row="0" Background="{DynamicResource MaterialDesignAppBarBackground}">
+            <Grid>
+                <Button x:Name="BackButton" 
+                       Content="НАЗАД"
+                       Click="BackButton_Click"
+                       Style="{StaticResource MaterialDesignFlatButton}"
+                       HorizontalAlignment="Left"
+                       Margin="10"/>
+
+                <TextBlock Text="О ПЛАТФОРМЕ"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Center"
+                         FontSize="28"
+                         FontWeight="Bold"/>
+            </Grid>
+        </Border>
+
+        <!-- Основной контент -->
+        <ScrollViewer Grid.Row="1" Padding="20">
+            <StackPanel>
+                <!-- Первый блок - О команде и платформе -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Левая колонка -->
+                    <StackPanel Grid.Column="0" Margin="0,0,15,0">
+                        <Image Source="/Resources/about_platform.png"
+                              Height="180"
+                              Stretch="Uniform"
+                              Margin="0,0,0,10"/>
+
+                        <TextBlock Text="НАША КОМАНДА"
+                                 FontSize="20"
+                                 FontWeight="Bold"
+                                 Margin="0,0,0,5"/>
+
+                        <TextBlock TextWrapping="Wrap"
+                                 FontSize="14"
+                                 Text="IT-Академия была основана в 2015 году командой энтузиастов в области IT-образования. За 8 лет работы мы обучили более 25 000 студентов, многие из которых сейчас работают в ведущих tech-компаниях.
+
+Наша команда состоит из 35 профессионалов:
+- 12 сертифицированных преподавателей
+- 8 опытных разработчиков
+- 5 методистов
+- 10 сотрудников поддержки
+
+Все преподаватели имеют минимум 5 лет практического опыта в своих областях и регулярно проходят повышение квалификации."/>
+                    </StackPanel>
+
+                    <!-- Правая колонка -->
+                    <StackPanel Grid.Column="1" Margin="15,0,0,0">
+                        <Image Source="/Resources/about_team.png"
+                              Height="180"
+                              Stretch="Uniform"
+                              Margin="0,0,0,10"/>
+
+                        <TextBlock Text="НАША ПЛАТФОРМА"
+                                 FontSize="20"
+                                 FontWeight="Bold"
+                                 Margin="0,0,0,5"/>
+
+                        <TextBlock TextWrapping="Wrap"
+                                 FontSize="14"
+                                 Text="Наша образовательная платформа сочетает в себе:
+
+1. Современные технологии обучения:
+- Интерактивные тренажёры
+- Виртуальные лаборатории
+- Систему автоматической проверки кода
+- Персонализированные учебные планы
+
+2. Уникальную методику:
+- 80% практики против 20% теории
+- Реальные проекты в портфолио
+- Поддержка менторов 24/7
+- Карьерные консультации"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Второй блок - Достижения -->
+                <StackPanel Margin="0,30,0,0">
+                    <TextBlock Text="НАШИ ДОСТИЖЕНИЯ"
+                             FontSize="20"
+                             FontWeight="Bold"
+                             Margin="0,0,0,10"/>
+
+                    <TextBlock TextWrapping="Wrap"
+                             FontSize="14"
+                             Text="• 2023: Вошли в топ-10 образовательных платформ России по версии Forbes
+• 2022: Запустили программу бесплатного обучения для детей-сирот
+• 2021: Открыли офлайн-кампус в Москве
+• 2020: Разработали уникальную систему адаптивного обучения
+• 2019: Получили инвестиции в размере $2 млн на развитие"/>
+                </StackPanel>
+
+                <!-- Третий блок - Статистика -->
+                <StackPanel Margin="0,30,0,0">
+                    <TextBlock Text="НАША СТАТИСТИКА"
+                             FontSize="20"
+                             FontWeight="Bold"
+                             Margin="0,0,0,10"/>
+
+                    <TextBlock TextWrapping="Wrap"
+                             FontSize="14"
+                             Text="• 85% трудоустройства выпускников
+• Средняя зарплата через 6 месяцев: 120 000₽
+• 93% студентов рекомендуют нас друзьям
+• 150+ компаний-партнеров
+• 4.9/5 средняя оценка наших курсов"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

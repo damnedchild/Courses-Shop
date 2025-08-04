@@ -1,0 +1,66 @@
+﻿<Page x:Class="Courses_Shop.Pages.ClientsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      Title="Управление клиентами"
+      Background="White"
+      Width="1280" 
+      Height="740">
+
+    <Grid Background="{DynamicResource MaterialDesignPaper}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Шапка -->
+        <Border Grid.Row="0" Background="{DynamicResource MaterialDesignAppBarBackground}">
+            <Grid>
+                <Button x:Name="BackButton" 
+                       Content="НАЗАД"
+                       Click="BackButton_Click"
+                       Style="{StaticResource MaterialDesignFlatButton}"
+                       HorizontalAlignment="Left"
+                       Margin="10"/>
+
+                <TextBlock Text="УПРАВЛЕНИЕ КЛИЕНТАМИ"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Center"
+                         FontSize="28"
+                         FontWeight="Bold"/>
+            </Grid>
+        </Border>
+
+        <!-- Контент -->
+        <ScrollViewer Grid.Row="1" Padding="20">
+            <StackPanel>
+                <!-- Таблица клиентов -->
+                <DataGrid x:Name="ClientsDataGrid"
+                        Margin="0,20,0,0"
+                        AutoGenerateColumns="False"
+                        SelectionMode="Single"
+                        materialDesign:DataGridAssist.CellPadding="10"
+                        materialDesign:DataGridAssist.ColumnHeaderPadding="10">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="Auto"/>
+                        <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="*"/>
+                        <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="2*"/>
+                        <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="1.5*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <!-- Кнопки управления -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                    <Button Content="Добавить клиента"
+                           Click="AddClient_Click"
+                           Style="{StaticResource MaterialDesignRaisedButton}"
+                           Margin="0,0,10,0"/>
+
+                    <Button Content="Экспорт данных"
+                           Click="ExportData_Click"
+                           Style="{StaticResource MaterialDesignOutlinedButton}"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

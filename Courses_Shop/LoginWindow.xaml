@@ -1,0 +1,55 @@
+﻿<Window x:Class="Courses_Shop.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Авторизация"
+        Height="450" Width="500"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#FFF5F5F5">
+
+    <Grid>
+        <Border Background="White"
+                CornerRadius="6"
+                Margin="20"
+                Effect="{StaticResource MaterialDesignShadowDepth2}">
+            <StackPanel VerticalAlignment="Center" Margin="30">
+                <!-- Иконка -->
+                <materialDesign:PackIcon 
+                    Kind="AccountCircle" 
+                    Width="80" Height="80"
+                    HorizontalAlignment="Center"/>
+                <TextBlock
+                    Text="Вход в аккаунт"
+                    HorizontalAlignment="Center"/>
+
+                <!-- Поля ввода -->
+                <TextBox x:Name="LoginTextBox" 
+                         Style="{StaticResource MaterialDesignFilledTextBox}"
+                         Margin="0,30,0,10"
+                         materialDesign:HintAssist.Hint="Логин"/>
+
+                <PasswordBox x:Name="PasswordBox" 
+                             Style="{StaticResource MaterialDesignFilledPasswordBox}"
+                             Margin="0,0,0,20"
+                             materialDesign:HintAssist.Hint="Пароль"/>
+
+                <!-- Кнопка входа -->
+                <Button Content="Войти"
+                        Style="{StaticResource MaterialDesignRaisedButton}"
+                        Background="#FF2980B9"
+                        HorizontalAlignment="Stretch"
+                        Margin="0,0,0,10"
+                        Click="LoginButton_Click"/>
+
+                <!-- Ссылка на регистрацию -->
+                <TextBlock HorizontalAlignment="Center">
+                    <Hyperlink Click="RegisterHyperlink_Click"
+                               Foreground="#FF2980B9">
+                        Нет аккаунта? Зарегистрируйтесь
+                    </Hyperlink>
+                </TextBlock>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

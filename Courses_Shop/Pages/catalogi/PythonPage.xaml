@@ -1,0 +1,101 @@
+﻿<Page x:Class="Courses_Shop.Pages.catalogi.PythonPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      Height="740" Width="1280"
+      Title="Курс Python"
+      Background="#FFF5F5F5">
+
+    <Grid Margin="20">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- Заголовок -->
+                <TextBlock Text="ПРОФЕССИОНАЛЬНЫЙ PYTHON" 
+                           FontSize="32" FontWeight="Bold" 
+                           HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+                <!-- Основное содержимое -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="300"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Описание курса -->
+                    <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                        <Image Source="/Images/python_detail.png" Height="300" 
+                               HorizontalAlignment="Left" Margin="0,0,0,20"/>
+
+                        <TextBlock Text="О КУРСЕ" FontSize="24" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <TextBlock TextWrapping="Wrap" FontSize="16" LineHeight="24" TextAlignment="Justify"
+                                   Text="Полноценный курс Python от основ до профессионального уровня. Вы освоите не только базовый синтаксис, но и такие востребованные направления как анализ данных, машинное обучение и веб-разработку на Django/Flask."/>
+
+                        <TextBlock Text="ПРОГРАММА КУРСА" FontSize="24" FontWeight="Bold" Margin="0,20,0,10"/>
+                        <ListBox FontSize="16" BorderThickness="0" Background="Transparent">
+                            <ListBoxItem>• Основы Python 3 (синтаксис, ООП)</ListBoxItem>
+                            <ListBoxItem>• Работа с API и базами данных</ListBoxItem>
+                            <ListBoxItem>• Научные вычисления (NumPy, Pandas)</ListBoxItem>
+                            <ListBoxItem>• Визуализация данных (Matplotlib, Seaborn)</ListBoxItem>
+                            <ListBoxItem>• Основы машинного обучения (Scikit-learn)</ListBoxItem>
+                            <ListBoxItem>• Веб-разработка (Django/Flask)</ListBoxItem>
+                            <ListBoxItem>• Асинхронное программирование</ListBoxItem>
+                            <ListBoxItem>• Тестирование и оптимизация кода</ListBoxItem>
+                        </ListBox>
+
+                        <TextBlock Text="ДЛЯ КОГО ЭТОТ КУРС" FontSize="24" FontWeight="Bold" Margin="0,20,0,10"/>
+                        <ListBox FontSize="16" BorderThickness="0" Background="Transparent">
+                            <ListBoxItem>• Начинающие разработчики</ListBoxItem>
+                            <ListBoxItem>• Аналитики данных</ListBoxItem>
+                            <ListBoxItem>• Инженеры, желающие автоматизировать задачи</ListBoxItem>
+                            <ListBoxItem>• Специалисты, желающие освоить ML</ListBoxItem>
+                        </ListBox>
+                    </StackPanel>
+
+                    <!-- Блок с ценами -->
+                    <Border Grid.Column="1" Background="White" CornerRadius="10" 
+                            BorderBrush="#FFDDDDDD" BorderThickness="1" Padding="20">
+                        <StackPanel>
+                            <TextBlock Text="СТОИМОСТЬ" FontSize="24" FontWeight="Bold" 
+                                       HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+                            <!-- Полная стоимость -->
+                            <Border Background="#FFF0F8FF" CornerRadius="5" Padding="15" Margin="0,0,0,15">
+                                <StackPanel>
+                                    <TextBlock Text="ПОЛНЫЙ КУРС" FontSize="18" FontWeight="Bold"/>
+                                    <TextBlock Text="6 месяцев (192 часа)" FontSize="14" Margin="0,5,0,10"/>
+                                    <TextBlock Text="47 400 ₽" FontSize="24" FontWeight="Bold" Foreground="#FF3CB371"/>
+                                    <TextBlock Text="7 900 ₽/месяц" FontSize="16" Margin="0,5,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Помесячная оплата -->
+                            <Border Background="#FFF0F8FF" CornerRadius="5" Padding="15">
+                                <StackPanel>
+                                    <TextBlock Text="ПОМЕСЯЧНАЯ ОПЛАТА" FontSize="18" FontWeight="Bold"/>
+                                    <TextBlock Text="Доступ к текущему модулю" FontSize="14" Margin="0,5,0,10"/>
+                                    <TextBlock Text="8 900 ₽/месяц" FontSize="24" FontWeight="Bold" Foreground="#FF3CB371"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Кнопка записи -->
+                            <Button Content="ЗАПИСАТЬСЯ" Height="50" Margin="0,20,0,0" 
+                                    Background="#FF3CB371" Foreground="White" FontSize="18" FontWeight="Bold"
+                                    Click="EnrollButton_Click"/>
+
+                            <TextBlock Text="*Рассрочка 0% на 12 месяцев" FontSize="12" 
+                                       HorizontalAlignment="Center" Margin="0,10,0,0" Foreground="Gray"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Кнопка назад -->
+        <Button Content="‹ Назад в каталог" Width="180" Height="45" 
+                HorizontalAlignment="Left" VerticalAlignment="Bottom" 
+                FontSize="16" FontWeight="Bold" Background="#FF4682B4" Foreground="White"
+                Click="BackButton_Click"/>
+    </Grid>
+</Page>
